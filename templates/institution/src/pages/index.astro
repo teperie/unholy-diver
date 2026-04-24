@@ -1,0 +1,118 @@
+---
+import BaseLayout from "@unholy-diver/core/layouts/BaseLayout.astro";
+import { assertSectionCompat } from "@unholy-diver/core/config";
+import HeroBlock from "@unholy-diver/core/blocks/HeroBlock.astro";
+import FeaturesBlock from "@unholy-diver/core/blocks/FeaturesBlock.astro";
+import CTABlock from "@unholy-diver/core/blocks/CTABlock.astro";
+import ContactFormBlock from "@unholy-diver/core/blocks/ContactFormBlock.astro";
+import FAQBlock from "@unholy-diver/core/blocks/FAQBlock.astro";
+import "../styles/global.css";
+
+const config = await import("../../site.config.json");
+const siteConfig = config.default;
+const { site, header, footer, kr } = siteConfig;
+const sections: any[] = (siteConfig as any).sections ?? [];
+const content: any = (siteConfig as any).content ?? {};
+
+assertSectionCompat(siteConfig.type as any ?? "institution", sections);
+const enabledSections = sections.filter((s) => s.enabled !== false);
+---
+
+<BaseLayout
+  title={site.name + (site.tagline ? ` — ${site.tagline}` : "")}
+  description={site.description}
+  siteName={site.name}
+  siteUrl={site.url}
+  language={site.language}
+  nav={header?.nav}
+  headerType={header?.type as any}
+  showCta={header?.showCta}
+  ctaText={header?.ctaText}
+  ctaHref={header?.ctaHref}
+  footerType={footer?.type as any}
+  naverSiteVerification={kr?.naverSiteVerification}
+  kakaoSDK={kr?.kakaoSDK}
+>
+  {enabledSections.map((section) => {
+    const c = content[section.id] ?? {};
+    const v = section.variant;
+
+    if (section.id === "hero") {
+      return (
+        <div id="hero">
+          <HeroBlock
+            title={c.title ?? site.tagline ?? site.name}
+            subtitle={c.subtitle}
+            ctaText={c.ctaText}
+            ctaHref={c.ctaHref}
+            secondaryCtaText={c.secondaryCtaText}
+            secondaryCtaHref={c.secondaryCtaHref}
+            variant={v ?? c.variant ?? "banner"}
+          />
+        </div>
+      );
+    }
+
+    if (section.id === "features") {
+      return (
+        <div id="features">
+          <FeaturesBlock
+            title={c.title}
+            subtitle={c.subtitle}
+            items={c.items ?? []}
+            variant={v ?? c.variant ?? "list"}
+            columns={c.columns ?? 3}
+          />
+        </div>
+      );
+    }
+
+    if (section.id === "cta") {
+      return (
+        <div id="cta">
+          <CTABlock
+            title={c.title}
+            subtitle={c.subtitle}
+            ctaText={c.ctaText}
+            ctaHref={c.ctaHref}
+            secondaryCtaText={c.secondaryCtaText}
+            secondaryCtaHref={c.secondaryCtaHref}
+            variant={v ?? c.variant ?? "split"}
+            background={c.background ?? "muted"}
+          />
+        </div>
+      );
+    }
+
+    if (section.id === "contact") {
+      return (
+        <div id="contact">
+          <ContactFormBlock
+            title={c.title}
+            subtitle={c.subtitle}
+            address={c.address}
+            phone={c.phone}
+            email={c.email}
+            formspreeId={c.formspreeId}
+            variant={v ?? c.variant ?? "split"}
+          />
+        </div>
+      );
+    }
+
+    if (section.id === "faq") {
+      return (
+        <div id="faq">
+          <FAQBlock
+            title={c.title}
+            subtitle={c.subtitle}
+            items={c.items ?? []}
+            variant={v ?? c.variant ?? "accordion"}
+          />
+        </div>
+      );
+    }
+
+    return null;
+  })}
+</BaseLayout>

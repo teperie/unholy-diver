@@ -1,0 +1,108 @@
+---
+// @block-id: hero
+// Compatible templates: company, institution, homeshopping, community
+import type { HeroBlockProps } from "../contracts/HeroBlock.js";
+
+type Props = HeroBlockProps;
+
+const {
+  title,
+  subtitle,
+  ctaText,
+  ctaHref = "#",
+  secondaryCtaText,
+  secondaryCtaHref = "#",
+  image,
+  variant = "centered",
+} = Astro.props;
+---
+
+{variant === "centered" && (
+  <section class="relative py-24 px-4 text-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/30 pointer-events-none" aria-hidden="true" />
+    <div class="relative container mx-auto max-w-4xl space-y-6">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
+        {title}
+      </h1>
+      {subtitle && (
+        <p class="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          {subtitle}
+        </p>
+      )}
+      {(ctaText || secondaryCtaText) && (
+        <div class="flex flex-wrap gap-3 justify-center pt-4">
+          {ctaText && (
+            <a href={ctaHref}
+              class="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {ctaText}
+            </a>
+          )}
+          {secondaryCtaText && (
+            <a href={secondaryCtaHref}
+              class="inline-flex items-center justify-center rounded-md border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground shadow-sm hover:bg-accent transition-colors">
+              {secondaryCtaText}
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+{variant === "split" && (
+  <section class="py-16 px-4 overflow-hidden">
+    <div class="container mx-auto max-w-6xl">
+      <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div class="space-y-6">
+          <h1 class="text-4xl sm:text-5xl font-bold text-foreground tracking-tight">
+            {title}
+          </h1>
+          {subtitle && (
+            <p class="text-lg text-muted-foreground leading-relaxed">
+              {subtitle}
+            </p>
+          )}
+          {(ctaText || secondaryCtaText) && (
+            <div class="flex flex-wrap gap-3">
+              {ctaText && (
+                <a href={ctaHref}
+                  class="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors">
+                  {ctaText}
+                </a>
+              )}
+              {secondaryCtaText && (
+                <a href={secondaryCtaHref}
+                  class="inline-flex items-center justify-center rounded-md border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground shadow-sm hover:bg-accent transition-colors">
+                  {secondaryCtaText}
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+        <div class="relative aspect-video lg:aspect-square rounded-xl overflow-hidden bg-muted">
+          {image ? (
+            <img src={image.src} alt={image.alt} class="object-cover w-full h-full" loading="eager" />
+          ) : (
+            <div class="flex items-center justify-center w-full h-full text-muted-foreground">
+              <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+{variant === "banner" && (
+  <section class="relative py-16 px-4 bg-primary text-primary-foreground overflow-hidden">
+    <div class="absolute inset-0 opacity-10" aria-hidden="true">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white to-transparent" />
+    </div>
+    <div class="relative container mx-auto max-w-4xl text-center space-y-4">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">{title}</h1>
+      {subtitle && <p class="text-base sm:text-lg opacity-90 max-w-2xl mx-auto">{subtitle}</p>}
+    </div>
+  </section>
+)}

@@ -1,0 +1,160 @@
+---
+// @block-id: contact
+// Compatible templates: company, institution
+import type { ContactFormBlockProps } from "../contracts/ContactFormBlock.js";
+
+type Props = ContactFormBlockProps;
+
+const {
+  title = "문의하기",
+  subtitle,
+  fields = [
+    { name: "name", label: "이름", type: "text", required: true, placeholder: "홍길동" },
+    { name: "email", label: "이메일", type: "email", required: true, placeholder: "hello@example.com" },
+    { name: "message", label: "문의 내용", type: "textarea", required: true, placeholder: "문의 내용을 입력해주세요" },
+  ],
+  submitText = "문의 보내기",
+  successMessage = "문의가 접수되었습니다. 감사합니다!",
+  formspreeId,
+  netlifyForm = false,
+  address,
+  phone,
+  email,
+  variant = "form",
+} = Astro.props;
+
+const formAction = formspreeId ? `https://formspree.io/f/${formspreeId}` : "#";
+---
+
+<section class="py-16 px-4">
+  <div class="container mx-auto max-w-6xl">
+    <div class="text-center space-y-3 mb-10">
+      <h2 class="text-3xl sm:text-4xl font-bold text-foreground">{title}</h2>
+      {subtitle && <p class="text-muted-foreground">{subtitle}</p>}
+    </div>
+
+    {variant === "split" && (address || phone || email) && (
+      <div class="grid gap-12 lg:grid-cols-2 mb-10">
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-foreground">연락처 정보</h3>
+          <div class="space-y-3">
+            {address && (
+              <div class="flex gap-3 text-sm">
+                <span class="text-primary shrink-0" aria-hidden="true">📍</span>
+                <span class="text-muted-foreground">{address}</span>
+              </div>
+            )}
+            {phone && (
+              <div class="flex gap-3 text-sm">
+                <span class="text-primary shrink-0" aria-hidden="true">📞</span>
+                <a href={`tel:${phone}`} class="text-muted-foreground hover:text-primary transition-colors">{phone}</a>
+              </div>
+            )}
+            {email && (
+              <div class="flex gap-3 text-sm">
+                <span class="text-primary shrink-0" aria-hidden="true">✉️</span>
+                <a href={`mailto:${email}`} class="text-muted-foreground hover:text-primary transition-colors">{email}</a>
+              </div>
+            )}
+          </div>
+        </div>
+        <div><!-- 지도 영역 (Phase 1b에서는 placeholder) --></div>
+      </div>
+    )}
+
+    <form
+      action={formAction}
+      method="POST"
+      class="max-w-xl mx-auto space-y-4"
+      data-netlify={netlifyForm || undefined}
+      id="contact-form"
+    >
+      {fields.map((field) => (
+        <div class="space-y-1.5">
+          <label
+            for={`field-${field.name}`}
+            class="text-sm font-medium text-foreground"
+          >
+            {field.label}
+            {field.required && <span class="text-primary ml-0.5" aria-label="필수">*</span>}
+          </label>
+
+          {field.type === "textarea" ? (
+            <textarea
+              id={`field-${field.name}`}
+              name={field.name}
+              required={field.required}
+              placeholder={field.placeholder}
+              rows={5}
+              class="w-full rounded-md border border-border bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring resize-none"
+            />
+          ) : field.type === "select" ? (
+            <select
+              id={`field-${field.name}`}
+              name={field.name}
+              required={field.required}
+              class="w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
+            >
+              <option value="">선택해주세요</option>
+              {field.options?.map((opt) => <option value={opt}>{opt}</option>)}
+            </select>
+          ) : (
+            <input
+              id={`field-${field.name}`}
+              type={field.type}
+              name={field.name}
+              required={field.required}
+              placeholder={field.placeholder}
+              class="w-full rounded-md border border-border bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+            />
+          )}
+        </div>
+      ))}
+
+      <div class="pt-2">
+        <button
+          type="submit"
+          class="w-full inline-flex items-center justify-center rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {submitText}
+        </button>
+      </div>
+
+      <p id="form-success" class="hidden text-sm text-center text-green-600 font-medium pt-2">
+        {successMessage}
+      </p>
+    </form>
+  </div>
+</section>
+
+<script define:vars={{ successMessage }}>
+  const form = document.getElementById("contact-form");
+  const success = document.getElementById("form-success");
+
+  form?.addEventListener("submit", async (e) => {
+    const action = form.getAttribute("action");
+    if (!action || action === "#") return;
+
+    e.preventDefault();
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch(action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+
+      if (res.ok) {
+        form.reset();
+        if (success) {
+          success.classList.remove("hidden");
+          setTimeout(() => success.classList.add("hidden"), 5000);
+        }
+      }
+    } catch {
+      // 네트워크 오류 시 기본 form submit 동작
+      form.submit();
+    }
+  });
+</script>

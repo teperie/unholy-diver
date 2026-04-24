@@ -1,0 +1,13 @@
+{
+  "name": "@unholy-diver/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "unholy-doctor": "./src/doctor.mjs",
+    "unholy-doctor-v1": "./src/doctor-v1.mjs"
+  },
+  "files": ["src"],
+  "dependencies": {
+    "typescript": "^5.0.0"
+  }
+}

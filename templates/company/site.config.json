@@ -23,8 +23,7 @@
     "ctaText": "문의하기",
     "ctaHref": "#contact",
     "nav": [
-      { "label": "소개", "href": "#about" },
-      { "label": "서비스", "href": "#services" },
+      { "label": "서비스", "href": "#features" },
       { "label": "연락처", "href": "#contact" }
     ]
   },
@@ -46,7 +45,39 @@
       "title": "함께 성장하는 기업",
       "subtitle": "고객과 함께 더 나은 내일을 만들어갑니다",
       "ctaText": "서비스 보기",
-      "ctaHref": "#services"
+      "ctaHref": "#features",
+      "secondaryCtaText": "더 알아보기",
+      "secondaryCtaHref": "#features"
+    },
+    "features": {
+      "title": "우리의 서비스",
+      "subtitle": "다양한 전문 서비스로 비즈니스를 지원합니다",
+      "items": [
+        { "icon": "🚀", "title": "빠른 개발", "description": "최신 기술로 빠르고 안정적인 서비스를 구축합니다." },
+        { "icon": "💡", "title": "혁신적인 솔루션", "description": "고객의 문제를 창의적으로 해결하는 전략을 제시합니다." },
+        { "icon": "🤝", "title": "전문 지원", "description": "전담 팀이 프로젝트 시작부터 완료까지 책임집니다." }
+      ]
+    },
+    "cta": {
+      "title": "지금 바로 시작하세요",
+      "subtitle": "전문팀과 함께 비즈니스를 한 단계 성장시키세요",
+      "ctaText": "무료 상담 신청",
+      "ctaHref": "#contact",
+      "background": "primary"
+    },
+    "contact": {
+      "title": "문의하기",
+      "subtitle": "궁금한 점이 있으시면 언제든지 연락해주세요",
+      "formspreeId": ""
+    },
+    "faq": {
+      "title": "자주 묻는 질문",
+      "subtitle": "자주 받는 질문들을 모았습니다",
+      "items": [
+        { "question": "서비스 이용 방법은 어떻게 되나요?", "answer": "홈페이지 상단의 '문의하기' 버튼을 통해 간편하게 신청하실 수 있습니다." },
+        { "question": "비용은 얼마인가요?", "answer": "프로젝트 규모와 요구 사항에 따라 맞춤 견적을 제공합니다. 문의 주시면 상세히 안내드리겠습니다." },
+        { "question": "작업 기간은 얼마나 걸리나요?", "answer": "프로젝트 범위에 따라 다르지만 평균 2~8주 내에 완료됩니다." }
+      ]
     }
   },
 

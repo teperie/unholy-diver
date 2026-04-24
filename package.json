@@ -7,9 +7,22 @@
     "dev:company": "pnpm --filter @unholy-diver/template-company dev",
     "build:company": "pnpm --filter @unholy-diver/template-company build",
     "dev:institution": "pnpm --filter @unholy-diver/template-institution dev",
+    "build:institution": "pnpm --filter @unholy-diver/template-institution build",
+    "dev:docs": "pnpm --filter @unholy-diver/docs dev",
+    "build:docs": "pnpm --filter @unholy-diver/docs build",
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
-    "test": "pnpm -r test"
+    "test": "pnpm --filter @unholy-diver/core test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "size": "node packages/cli/src/size-check.mjs templates/company/dist",
+    "doctor": "node packages/cli/src/doctor.mjs --cwd templates/company",
+    "doctor:v1": "node packages/cli/src/doctor-v1.mjs --cwd templates/company",
+    "create": "node packages/cli/src/index.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@axe-core/playwright": "^4.10.0"
   },
   "engines": {
     "node": ">=20.0.0",

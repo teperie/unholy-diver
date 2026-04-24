@@ -84,13 +84,12 @@ const positionClass = {
 
     <!-- 모바일 메뉴 -->
     {nav.length > 0 && (
-      <div id="mobile-menu" class="hidden md:hidden pb-4" role="menu">
+      <div id="mobile-menu" class="hidden md:hidden pb-4">
         <nav class="flex flex-col gap-1" aria-label="모바일 메뉴">
           {nav.map((item) => (
             <a
               href={item.href}
               class="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted rounded-md transition-colors"
-              role="menuitem"
             >
               {item.label}
             </a>
@@ -99,7 +98,6 @@ const positionClass = {
             <a
               href={ctaHref}
               class="mt-2 px-3 py-2 text-sm font-medium text-center bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
-              role="menuitem"
             >
               {ctaText}
             </a>

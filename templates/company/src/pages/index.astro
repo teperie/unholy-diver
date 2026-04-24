@@ -1,11 +1,21 @@
 ---
 import BaseLayout from "@unholy-diver/core/layouts/BaseLayout.astro";
+import { assertSectionCompat } from "@unholy-diver/core/config";
+import HeroBlock from "@unholy-diver/core/blocks/HeroBlock.astro";
+import FeaturesBlock from "@unholy-diver/core/blocks/FeaturesBlock.astro";
+import CTABlock from "@unholy-diver/core/blocks/CTABlock.astro";
+import ContactFormBlock from "@unholy-diver/core/blocks/ContactFormBlock.astro";
+import FAQBlock from "@unholy-diver/core/blocks/FAQBlock.astro";
 import "../styles/global.css";
 
 const config = await import("../../site.config.json");
-
 const siteConfig = config.default;
-const { site, theme, header, footer, kr } = siteConfig;
+const { site, header, footer, kr } = siteConfig;
+const sections: any[] = (siteConfig as any).sections ?? [];
+const content: any = (siteConfig as any).content ?? {};
+
+assertSectionCompat(siteConfig.type as any ?? "company", sections);
+const enabledSections = sections.filter((s) => s.enabled !== false);
 ---
 
 <BaseLayout
@@ -23,35 +33,83 @@ const { site, theme, header, footer, kr } = siteConfig;
   naverSiteVerification={kr?.naverSiteVerification}
   kakaoSDK={kr?.kakaoSDK}
 >
-  <!-- Hero 섹션 (Phase 1b에서 블록으로 교체) -->
-  <section class="py-24 px-4 text-center bg-gradient-to-b from-background to-muted/30">
-    <div class="container mx-auto max-w-4xl space-y-6">
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
-        {siteConfig.content?.hero?.title ?? site.tagline ?? site.name}
-      </h1>
-      {siteConfig.content?.hero?.subtitle && (
-        <p class="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-          {siteConfig.content.hero.subtitle}
-        </p>
-      )}
-      {siteConfig.content?.hero?.ctaText && (
-        <div class="flex flex-wrap gap-3 justify-center pt-4">
-          <a
-            href={siteConfig.content.hero.ctaHref ?? "#contact"}
-            class="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors"
-          >
-            {siteConfig.content.hero.ctaText}
-          </a>
-        </div>
-      )}
-    </div>
-  </section>
+  {enabledSections.map((section) => {
+    const c = content[section.id] ?? {};
+    const v = section.variant;
 
-  <!-- 사업자 정보 (kr-compliance) -->
-  {kr?.businessNumber && (
-    <div class="container mx-auto px-4 py-2 text-xs text-muted-foreground text-center">
-      사업자등록번호: {kr.businessNumber}
-      {kr.onlineBusinessNumber && ` | 통신판매업신고: ${kr.onlineBusinessNumber}`}
-    </div>
-  )}
+    if (section.id === "hero") {
+      return (
+        <div id="hero">
+          <HeroBlock
+            title={c.title ?? site.tagline ?? site.name}
+            subtitle={c.subtitle}
+            ctaText={c.ctaText}
+            ctaHref={c.ctaHref}
+            secondaryCtaText={c.secondaryCtaText}
+            secondaryCtaHref={c.secondaryCtaHref}
+            variant={v ?? c.variant ?? "centered"}
+          />
+        </div>
+      );
+    }
+
+    if (section.id === "features") {
+      return (
+        <div id="features">
+          <FeaturesBlock
+            title={c.title}
+            subtitle={c.subtitle}
+            items={c.items ?? []}
+            variant={v ?? c.variant ?? "grid"}
+            columns={c.columns ?? 3}
+          />
+        </div>
+      );
+    }
+
+    if (section.id === "cta") {
+      return (
+        <div id="cta">
+          <CTABlock
+            title={c.title}
+            subtitle={c.subtitle}
+            ctaText={c.ctaText}
+            ctaHref={c.ctaHref}
+            secondaryCtaText={c.secondaryCtaText}
+            secondaryCtaHref={c.secondaryCtaHref}
+            variant={v ?? c.variant ?? "centered"}
+            background={c.background ?? "primary"}
+          />
+        </div>
+      );
+    }
+
+    if (section.id === "contact") {
+      return (
+        <div id="contact">
+          <ContactFormBlock
+            title={c.title}
+            subtitle={c.subtitle}
+            formspreeId={c.formspreeId}
+            variant={v ?? c.variant ?? "form"}
+          />
+        </div>
+      );
+    }
+
+    if (section.id === "faq") {
+      return (
+        <div id="faq">
+          <FAQBlock
+            title={c.title}
+            subtitle={c.subtitle}
+            items={c.items ?? []}
+            variant={v ?? c.variant ?? "accordion"}
+          />
+        </div>
+      );
+    }
+
+    return null;
+  })}
 </BaseLayout>

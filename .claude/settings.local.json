@@ -13,7 +13,22 @@
       "Bash(pnpm dev:company)",
       "Bash(curl -s http://localhost:4321/)",
       "Bash(git add *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(git rm *)",
+      "Bash(git reset *)",
+      "Bash(git update-ref *)",
+      "Bash(curl -s http://localhost:4322/)",
+      "Bash(pnpm --filter @unholy-diver/template-company build)",
+      "Bash(pnpm build:institution)",
+      "Bash(pnpm build:company)",
+      "Bash(pnpm --filter @unholy-diver/core test)",
+      "Bash(pnpm --filter @unholy-diver/docs build)",
+      "Bash(pnpm doctor *)",
+      "Bash(npx playwright *)",
+      "Bash(pnpm test:e2e)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(cmd.exe /c \"dir C:\\\\\\\\Users\\\\\\\\lcj\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\doctor-test\\\\\\\\src\\\\\\\\blocks 2>&1\")",
+      "Bash(pnpm doctor:v1)"
     ]
   }
 }

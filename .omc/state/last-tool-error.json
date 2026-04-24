@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd \\\"C:\\\\Users\\\\lcj\\\\Documents\\\\GitHub\\\\unholy-diver\\\" && pnpm test:e2e 2>&1\",\"timeout\":120000,\"description\":\"Run Playwright E2E + axe-core accessibility tests\"}",
+  "error": "Exit code 1\n\n> unholy-diver@0.0.0 test:e2e C:\\Users\\lcj\\Documents\\GitHub\\unholy-diver\n> playwright test\n\n\nRunning 11 tests using 1 worker\n\n  ✓   1 [chromium] › tests\\e2e\\company.spec.ts:9:7 › Company template — homepage › page loads with correct title (3.4s)\n  ✓   2 [chromium] › tests\\e2e\\company.spec.ts:13:7 › Company template — homepage › hero section renders with heading (326ms)\n  ✓   3 [chromium] › tests\\e2e\\company.spec.ts:19:7 › Company template — homepage › features section renders with i...",
+  "timestamp": "2026-04-24T10:48:16.939Z",
+  "retry_count": 1
+}

@@ -1,0 +1,72 @@
+---
+import BaseLayout from "@unholy-diver/core/layouts/BaseLayout.astro";
+import { getCollection, getEntry } from "astro:content";
+import "../../styles/global.css";
+
+export async function getStaticPaths() {
+  const notices = await getCollection("notices");
+  return notices.map((notice) => ({ params: { slug: notice.slug } }));
+}
+
+const { slug } = Astro.params;
+const notice = await getEntry("notices", slug as string);
+if (!notice) return Astro.redirect("/notices");
+
+const { Content } = await notice.render();
+
+const config = await import("../../../site.config.json");
+const siteConfig = config.default;
+const { site, header, footer, kr } = siteConfig;
+---
+
+<BaseLayout
+  title={`${notice.data.title} — ${site.name}`}
+  description={notice.data.summary ?? notice.data.title}
+  siteName={site.name}
+  siteUrl={site.url}
+  language={site.language}
+  nav={header?.nav}
+  headerType={header?.type as any}
+  showCta={header?.showCta}
+  ctaText={header?.ctaText}
+  ctaHref={header?.ctaHref}
+  footerType={footer?.type as any}
+  naverSiteVerification={kr?.naverSiteVerification}
+  kakaoSDK={kr?.kakaoSDK}
+>
+  <article class="py-16 px-4">
+    <div class="container mx-auto max-w-3xl">
+      <div class="mb-8">
+        <a href="/notices" class="text-sm text-muted-foreground hover:text-primary transition-colors">← 공지사항 목록</a>
+      </div>
+
+      <header class="mb-8 pb-6 border-b border-border">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="inline-flex items-center rounded px-2 py-0.5 text-xs font-medium bg-blue-100 text-blue-800">
+            {notice.data.category}
+          </span>
+          {notice.data.important && (
+            <span class="inline-flex items-center rounded px-2 py-0.5 text-xs font-medium bg-red-100 text-red-700">중요</span>
+          )}
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-foreground">{notice.data.title}</h1>
+        <time class="mt-2 block text-sm text-muted-foreground">
+          {notice.data.date.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" })}
+        </time>
+      </header>
+
+      <div class="prose prose-neutral max-w-none text-foreground [&_a]:text-primary">
+        <Content />
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-border">
+        <a
+          href="/notices"
+          class="inline-flex items-center justify-center rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-accent transition-colors"
+        >
+          목록으로
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

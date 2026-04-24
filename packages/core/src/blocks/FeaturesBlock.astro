@@ -1,0 +1,79 @@
+---
+// @block-id: features
+// Compatible templates: company, institution, community
+import type { FeaturesBlockProps } from "../contracts/FeaturesBlock.js";
+
+type Props = FeaturesBlockProps;
+
+const {
+  title,
+  subtitle,
+  items,
+  variant = "grid",
+  columns = 3,
+} = Astro.props;
+
+const gridCols = {
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-2 lg:grid-cols-3",
+  4: "sm:grid-cols-2 lg:grid-cols-4",
+}[columns] ?? "sm:grid-cols-2 lg:grid-cols-3";
+---
+
+<section class="py-16 px-4">
+  <div class="container mx-auto max-w-6xl">
+    {(title || subtitle) && (
+      <div class="text-center space-y-3 mb-12">
+        {title && <h2 class="text-3xl sm:text-4xl font-bold text-foreground">{title}</h2>}
+        {subtitle && <p class="text-muted-foreground text-lg max-w-2xl mx-auto">{subtitle}</p>}
+      </div>
+    )}
+
+    {variant === "grid" && (
+      <div class={`grid gap-6 ${gridCols}`}>
+        {items.map((item) => (
+          <div class="flex flex-col gap-3 p-6 rounded-xl border border-border bg-card hover:shadow-md transition-shadow">
+            {item.icon && (
+              <span class="text-3xl" aria-hidden="true">{item.icon}</span>
+            )}
+            <h3 class="text-lg font-semibold text-foreground">{item.title}</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    )}
+
+    {variant === "list" && (
+      <div class="space-y-6 max-w-3xl mx-auto">
+        {items.map((item, i) => (
+          <div class="flex gap-4 items-start">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-sm font-bold" aria-hidden="true">
+              {item.icon ?? String(i + 1)}
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-foreground">{item.title}</h3>
+              <p class="text-sm text-muted-foreground mt-1 leading-relaxed">{item.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+
+    {variant === "alternating" && (
+      <div class="space-y-16">
+        {items.map((item, i) => (
+          <div class={`flex flex-col md:flex-row gap-8 items-center ${i % 2 === 1 ? "md:flex-row-reverse" : ""}`}>
+            <div class="flex-1 space-y-3">
+              {item.icon && <span class="text-4xl block" aria-hidden="true">{item.icon}</span>}
+              <h3 class="text-2xl font-bold text-foreground">{item.title}</h3>
+              <p class="text-muted-foreground leading-relaxed">{item.description}</p>
+            </div>
+            <div class="flex-1 h-48 rounded-xl bg-muted flex items-center justify-center text-muted-foreground" aria-hidden="true">
+              <span class="text-6xl">{item.icon ?? "✦"}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

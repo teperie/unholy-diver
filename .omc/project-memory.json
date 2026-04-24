@@ -32,20 +32,128 @@
   "hotPaths": [
     {
       "path": "package.json",
-      "accessCount": 1,
-      "lastAccessed": 1777002736469,
+      "accessCount": 11,
+      "lastAccessed": 1777028227383,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\src\\pages\\index.astro",
+      "accessCount": 6,
+      "lastAccessed": 1777006184419,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\site.config.json",
+      "accessCount": 5,
+      "lastAccessed": 1777004159007,
+      "type": "file"
+    },
+    {
+      "path": "packages\\cli\\src\\doctor.mjs",
+      "accessCount": 5,
+      "lastAccessed": 1777028012767,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\src\\styles\\global.css",
+      "accessCount": 4,
+      "lastAccessed": 1777006172739,
+      "type": "file"
+    },
+    {
+      "path": "packages\\cli\\package.json",
+      "accessCount": 4,
+      "lastAccessed": 1777028111280,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\tsconfig.json",
+      "accessCount": 3,
+      "lastAccessed": 1777004100686,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\config\\index.ts",
+      "accessCount": 3,
+      "lastAccessed": 1777006162495,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\package.json",
+      "accessCount": 3,
+      "lastAccessed": 1777024747551,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\components\\Header.astro",
+      "accessCount": 3,
+      "lastAccessed": 1777027753301,
+      "type": "file"
+    },
+    {
+      "path": "",
+      "accessCount": 3,
+      "lastAccessed": 1777028007886,
+      "type": "directory"
+    },
+    {
+      "path": "templates\\company\\package.json",
+      "accessCount": 2,
+      "lastAccessed": 1777003781834,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\blocks\\ContactFormBlock.astro",
+      "accessCount": 2,
+      "lastAccessed": 1777006019964,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\config\\defaults.ts",
+      "accessCount": 2,
+      "lastAccessed": 1777024732896,
       "type": "file"
     },
     {
       "path": "pnpm-workspace.yaml",
-      "accessCount": 1,
-      "lastAccessed": 1777002739809,
+      "accessCount": 2,
+      "lastAccessed": 1777024778102,
       "type": "file"
     },
     {
-      "path": "templates\\company\\package.json",
-      "accessCount": 1,
-      "lastAccessed": 1777002750178,
+      "path": "packages\\core\\src\\contracts\\HeroBlock.ts",
+      "accessCount": 2,
+      "lastAccessed": 1777028011757,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\contracts\\FeaturesBlock.ts",
+      "accessCount": 2,
+      "lastAccessed": 1777028012322,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\contracts\\index.ts",
+      "accessCount": 2,
+      "lastAccessed": 1777028012654,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\contracts\\CTABlock.ts",
+      "accessCount": 2,
+      "lastAccessed": 1777028016450,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\contracts\\ContactFormBlock.ts",
+      "accessCount": 2,
+      "lastAccessed": 1777028016865,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\contracts\\FAQBlock.ts",
+      "accessCount": 2,
+      "lastAccessed": 1777028017459,
       "type": "file"
     },
     {
@@ -58,18 +166,6 @@
       "path": "templates\\company\\tailwind.config.mjs",
       "accessCount": 1,
       "lastAccessed": 1777002754697,
-      "type": "file"
-    },
-    {
-      "path": "templates\\company\\tsconfig.json",
-      "accessCount": 1,
-      "lastAccessed": 1777002755419,
-      "type": "file"
-    },
-    {
-      "path": "templates\\company\\src\\styles\\global.css",
-      "accessCount": 1,
-      "lastAccessed": 1777002765267,
       "type": "file"
     },
     {
@@ -91,27 +187,147 @@
       "type": "file"
     },
     {
-      "path": "templates\\company\\src\\pages\\index.astro",
-      "accessCount": 1,
-      "lastAccessed": 1777002790333,
-      "type": "file"
-    },
-    {
       "path": "templates\\company\\public\\favicon.svg",
       "accessCount": 1,
       "lastAccessed": 1777002790725,
       "type": "file"
     },
     {
-      "path": "templates\\company\\site.config.json",
-      "accessCount": 1,
-      "lastAccessed": 1777002816003,
-      "type": "file"
-    },
-    {
       "path": ".npmrc",
       "accessCount": 1,
       "lastAccessed": 1777002818843,
+      "type": "file"
+    },
+    {
+      "path": "packages\\theme\\package.json",
+      "accessCount": 1,
+      "lastAccessed": 1777003644427,
+      "type": "file"
+    },
+    {
+      "path": "packages\\kr-compliance\\package.json",
+      "accessCount": 1,
+      "lastAccessed": 1777003645477,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\config\\types.ts",
+      "accessCount": 1,
+      "lastAccessed": 1777003665404,
+      "type": "file"
+    },
+    {
+      "path": "packages\\theme\\src\\themes\\default.css",
+      "accessCount": 1,
+      "lastAccessed": 1777003692786,
+      "type": "file"
+    },
+    {
+      "path": "packages\\theme\\src\\themes\\dark.css",
+      "accessCount": 1,
+      "lastAccessed": 1777003695300,
+      "type": "file"
+    },
+    {
+      "path": "packages\\theme\\src\\themes\\warm.css",
+      "accessCount": 1,
+      "lastAccessed": 1777003697586,
+      "type": "file"
+    },
+    {
+      "path": "packages\\kr-compliance\\src\\seo\\NaverSEO.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003698769,
+      "type": "file"
+    },
+    {
+      "path": "packages\\kr-compliance\\src\\seo\\KakaoOG.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003701490,
+      "type": "file"
+    },
+    {
+      "path": "packages\\kr-compliance\\src\\components\\BusinessFooter.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003706133,
+      "type": "file"
+    },
+    {
+      "path": "packages\\kr-compliance\\src\\components\\CookieBanner.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003711149,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\components\\SEOHead.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003721002,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\components\\Navigation.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003722465,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\components\\Footer.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003743326,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\layouts\\BaseLayout.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003752986,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\layouts\\PageLayout.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003754551,
+      "type": "file"
+    },
+    {
+      "path": "packages\\kr-compliance\\src\\templates\\privacy-policy.md",
+      "accessCount": 1,
+      "lastAccessed": 1777003766206,
+      "type": "file"
+    },
+    {
+      "path": "packages\\kr-compliance\\src\\templates\\terms-of-service.md",
+      "accessCount": 1,
+      "lastAccessed": 1777003773396,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\blocks\\HeroBlock.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003911777,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\blocks\\FeaturesBlock.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003919848,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\blocks\\CTABlock.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003927655,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\blocks\\FAQBlock.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777003934050,
+      "type": "file"
+    },
+    {
+      "path": "packages\\core\\src\\config\\compat.ts",
+      "accessCount": 1,
+      "lastAccessed": 1777006146258,
       "type": "file"
     }
   ],
