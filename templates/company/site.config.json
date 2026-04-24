@@ -1,0 +1,59 @@
+{
+  "$schema": "./.unholy-diver/schema.json",
+  "frameworkVersion": "^0.1.0",
+  "type": "company",
+
+  "site": {
+    "name": "우리 회사",
+    "tagline": "함께 성장하는 기업",
+    "description": "최고의 서비스를 제공합니다",
+    "url": "https://example.com",
+    "language": "ko-KR"
+  },
+
+  "theme": {
+    "preset": "default",
+    "primaryColor": "#2563eb",
+    "fontFamily": "Pretendard"
+  },
+
+  "header": {
+    "type": "sticky",
+    "showCta": true,
+    "ctaText": "문의하기",
+    "ctaHref": "#contact",
+    "nav": [
+      { "label": "소개", "href": "#about" },
+      { "label": "서비스", "href": "#services" },
+      { "label": "연락처", "href": "#contact" }
+    ]
+  },
+
+  "footer": {
+    "type": "detailed"
+  },
+
+  "sections": [
+    { "id": "hero",     "enabled": true,  "variant": "centered" },
+    { "id": "features", "enabled": true,  "variant": "grid" },
+    { "id": "cta",      "enabled": true },
+    { "id": "contact",  "enabled": true,  "variant": "form" },
+    { "id": "faq",      "enabled": false }
+  ],
+
+  "content": {
+    "hero": {
+      "title": "함께 성장하는 기업",
+      "subtitle": "고객과 함께 더 나은 내일을 만들어갑니다",
+      "ctaText": "서비스 보기",
+      "ctaHref": "#services"
+    }
+  },
+
+  "kr": {
+    "businessNumber": "123-45-67890",
+    "onlineBusinessNumber": "제2025-서울강남-00001호",
+    "naverSiteVerification": "",
+    "kakaoSDK": ""
+  }
+}

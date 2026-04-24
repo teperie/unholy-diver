@@ -1,0 +1,11 @@
+{"t":0,"agent":"system","event":"skill_invoked","skill_name":"oh-my-claudecode:ralplan"}
+{"t":0,"agent":"acc90d8","agent_type":"planner","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"acc90d8","agent_type":"planner","event":"agent_stop","success":true,"duration_ms":20743}
+{"t":0,"agent":"acc90d8","agent_type":"planner","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aecf2fd","agent_type":"architect","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aecf2fd","agent_type":"architect","event":"agent_stop","success":true,"duration_ms":154172}
+{"t":0,"agent":"a29cbba","agent_type":"critic","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"acc90d8","agent_type":"planner","event":"agent_stop","success":true,"duration_ms":409606}
+{"t":0,"agent":"a29cbba","agent_type":"critic","event":"agent_stop","success":true,"duration_ms":210881}
+{"t":0,"agent":"a249170","agent_type":"critic","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a249170","agent_type":"critic","event":"agent_stop","success":true,"duration_ms":204835}

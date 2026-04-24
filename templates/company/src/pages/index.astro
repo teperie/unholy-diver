@@ -1,0 +1,59 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Button } from "@/components/ui/button";
+---
+
+<BaseLayout title="Unholy Diver — Phase 0 Spike" description="스파이크 검증: Astro 4 + React 18 + Tailwind 3 + shadcn/ui">
+  <main class="min-h-screen bg-background flex flex-col items-center justify-center gap-8 p-8">
+    <div class="text-center space-y-4">
+      <h1 class="text-4xl font-bold text-foreground">
+        🎸 Unholy Diver
+      </h1>
+      <p class="text-lg text-muted-foreground">
+        Phase 0 스파이크 — 기술 스택 통합 검증
+      </p>
+    </div>
+
+    <!-- shadcn Button 컴포넌트 (React 아일랜드) -->
+    <div class="flex flex-wrap gap-3 justify-center">
+      <Button client:load variant="default" size="default">
+        기본 버튼
+      </Button>
+      <Button client:load variant="outline" size="default">
+        아웃라인
+      </Button>
+      <Button client:load variant="secondary" size="default">
+        보조 버튼
+      </Button>
+      <Button client:load variant="ghost" size="default">
+        고스트
+      </Button>
+    </div>
+
+    <!-- 크기 variant -->
+    <div class="flex flex-wrap gap-3 justify-center items-center">
+      <Button client:load variant="default" size="sm">작게</Button>
+      <Button client:load variant="default" size="default">기본</Button>
+      <Button client:load variant="default" size="lg">크게</Button>
+    </div>
+
+    <!-- 스택 검증 현황 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 w-full max-w-2xl">
+      {[
+        { label: "Astro 4.x", status: "✅" },
+        { label: "React 18", status: "✅" },
+        { label: "Tailwind 3", status: "✅" },
+        { label: "shadcn/ui", status: "✅" },
+      ].map((item) => (
+        <div class="flex flex-col items-center gap-2 p-4 rounded-lg border border-border bg-background">
+          <span class="text-2xl">{item.status}</span>
+          <span class="text-sm font-medium text-foreground">{item.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <p class="text-sm text-muted-foreground">
+      이 페이지가 보이면 Phase 0 스파이크 성공 ✓
+    </p>
+  </main>
+</BaseLayout>

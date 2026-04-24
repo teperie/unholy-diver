@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash *)",
+      "Bash(node *)",
+      "Bash(npm view *)",
+      "Bash(claude mcp *)",
+      "Bash(gh auth *)",
+      "Bash(gh api *)",
+      "Bash(npm --version)",
+      "Bash(pnpm --version)",
+      "Bash(pnpm install *)",
+      "Bash(pnpm dev:company)",
+      "Bash(curl -s http://localhost:4321/)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
+    ]
+  }
+}

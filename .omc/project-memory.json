@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1776985104956,
+  "projectRoot": "C:\\Users\\lcj\\Documents\\GitHub\\unholy-diver",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {},
+  "hotPaths": [
+    {
+      "path": "package.json",
+      "accessCount": 1,
+      "lastAccessed": 1777002736469,
+      "type": "file"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "accessCount": 1,
+      "lastAccessed": 1777002739809,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\package.json",
+      "accessCount": 1,
+      "lastAccessed": 1777002750178,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\astro.config.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1777002751408,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\tailwind.config.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1777002754697,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\tsconfig.json",
+      "accessCount": 1,
+      "lastAccessed": 1777002755419,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\src\\styles\\global.css",
+      "accessCount": 1,
+      "lastAccessed": 1777002765267,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\src\\components\\ui\\button.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1777002769148,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\src\\lib\\utils.ts",
+      "accessCount": 1,
+      "lastAccessed": 1777002770139,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\src\\layouts\\BaseLayout.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777002771957,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\src\\pages\\index.astro",
+      "accessCount": 1,
+      "lastAccessed": 1777002790333,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\public\\favicon.svg",
+      "accessCount": 1,
+      "lastAccessed": 1777002790725,
+      "type": "file"
+    },
+    {
+      "path": "templates\\company\\site.config.json",
+      "accessCount": 1,
+      "lastAccessed": 1777002816003,
+      "type": "file"
+    },
+    {
+      "path": ".npmrc",
+      "accessCount": 1,
+      "lastAccessed": 1777002818843,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

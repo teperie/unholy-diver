@@ -1,0 +1,18 @@
+{
+  "name": "unholy-diver",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Homepage creation framework for Korean web projects",
+  "scripts": {
+    "dev:company": "pnpm --filter @unholy-diver/template-company dev",
+    "build:company": "pnpm --filter @unholy-diver/template-company build",
+    "dev:institution": "pnpm --filter @unholy-diver/template-institution dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
