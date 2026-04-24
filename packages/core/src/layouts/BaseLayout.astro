@@ -1,0 +1,94 @@
+---
+import SEOHead from "../components/SEOHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  siteName: string;
+  siteUrl?: string;
+  language?: string;
+  logo?: string;
+  nav?: NavItem[];
+  headerType?: "fixed" | "sticky" | "static";
+  showCta?: boolean;
+  ctaText?: string;
+  ctaHref?: string;
+  footerType?: "minimal" | "simple" | "detailed";
+  copyright?: string;
+  businessNumber?: string;
+  address?: string;
+  naverSiteVerification?: string;
+  kakaoSDK?: string;
+  themeClass?: string;
+}
+
+const {
+  title,
+  description,
+  image,
+  siteName,
+  siteUrl,
+  language = "ko",
+  logo,
+  nav = [],
+  headerType = "sticky",
+  showCta = false,
+  ctaText,
+  ctaHref,
+  footerType = "simple",
+  copyright,
+  businessNumber,
+  address,
+  naverSiteVerification,
+  kakaoSDK,
+  themeClass = "",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={language} class={themeClass}>
+  <head>
+    <SEOHead
+      title={title}
+      description={description}
+      image={image}
+      url={siteUrl}
+      language={language}
+      naverSiteVerification={naverSiteVerification}
+      kakaoSDK={kakaoSDK}
+    />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-background text-foreground antialiased">
+    <Header
+      siteName={siteName}
+      logo={logo}
+      nav={nav}
+      type={headerType}
+      showCta={showCta}
+      ctaText={ctaText}
+      ctaHref={ctaHref}
+    />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer
+      siteName={siteName}
+      type={footerType}
+      copyright={copyright}
+      businessNumber={businessNumber}
+      address={address}
+    />
+    <slot name="after-footer" />
+  </body>
+</html>

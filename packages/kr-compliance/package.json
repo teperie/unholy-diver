@@ -1,0 +1,13 @@
+{
+  "name": "@unholy-diver/kr-compliance",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./components/*": "./src/components/*",
+    "./seo/*": "./src/seo/*",
+    "./templates/*": "./src/templates/*"
+  },
+  "peerDependencies": {
+    "astro": "^4.0.0"
+  }
+}

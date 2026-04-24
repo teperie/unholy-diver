@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  url?: string;
+  kakaoSDK?: string;
+}
+const { title, description, image, url, kakaoSDK } = Astro.props;
+---
+
+<!-- Kakao Open Graph -->
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+{image && <meta property="og:image" content={image} />}
+{url && <meta property="og:url" content={url} />}
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+
+<!-- Kakao SDK -->
+{kakaoSDK && (
+  <script define:vars={{ kakaoSDK }}>
+    window.kakaoAppKey = kakaoSDK;
+  </script>
+)}

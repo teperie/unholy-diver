@@ -1,0 +1,10 @@
+---
+interface Props {
+  siteVerification?: string;
+}
+const { siteVerification } = Astro.props;
+---
+
+{siteVerification && (
+  <meta name="naver-site-verification" content={siteVerification} />
+)}

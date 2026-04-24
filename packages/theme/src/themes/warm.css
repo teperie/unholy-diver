@@ -1,0 +1,16 @@
+:root {
+  --background: 30 20% 98%;
+  --foreground: 20 14% 10%;
+  --primary: 24 95% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 30 20% 92%;
+  --secondary-foreground: 20 14% 20%;
+  --muted: 30 20% 92%;
+  --muted-foreground: 20 10% 50%;
+  --accent: 30 20% 92%;
+  --accent-foreground: 20 14% 20%;
+  --border: 30 15% 86%;
+  --ring: 24 95% 53%;
+  --radius: 0.75rem;
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}

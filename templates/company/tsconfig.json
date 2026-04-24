@@ -4,7 +4,10 @@
     "strictNullChecks": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@unholy-diver/core/*": ["../../packages/core/src/*"],
+      "@unholy-diver/theme/*": ["../../packages/theme/src/*"],
+      "@unholy-diver/kr-compliance/*": ["../../packages/kr-compliance/src/*"]
     }
   }
 }

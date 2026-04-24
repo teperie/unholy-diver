@@ -1,0 +1,123 @@
+---
+import Navigation from "./Navigation.astro";
+
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  siteName: string;
+  logo?: string;
+  nav?: NavItem[];
+  type?: "fixed" | "sticky" | "static";
+  showCta?: boolean;
+  ctaText?: string;
+  ctaHref?: string;
+}
+
+const {
+  siteName,
+  logo,
+  nav = [],
+  type = "sticky",
+  showCta = false,
+  ctaText = "문의하기",
+  ctaHref = "#contact",
+} = Astro.props;
+
+const positionClass = {
+  fixed: "fixed top-0 left-0 right-0 z-50",
+  sticky: "sticky top-0 z-40",
+  static: "relative",
+}[type];
+---
+
+<header
+  class:list={[
+    positionClass,
+    "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+    "border-b border-border",
+  ]}
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <!-- 로고 -->
+      <a href="/" class="flex items-center gap-2 font-bold text-foreground hover:text-primary transition-colors">
+        {logo ? (
+          <img src={logo} alt={siteName} class="h-8 w-auto" />
+        ) : (
+          <span class="text-lg">{siteName}</span>
+        )}
+      </a>
+
+      <!-- 데스크톱 네비게이션 -->
+      {nav.length > 0 && (
+        <Navigation items={nav} class="hidden md:flex" />
+      )}
+
+      <!-- CTA 버튼 + 모바일 메뉴 -->
+      <div class="flex items-center gap-3">
+        {showCta && (
+          <a
+            href={ctaHref}
+            class="hidden md:inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+          >
+            {ctaText}
+          </a>
+        )}
+
+        <!-- 모바일 메뉴 버튼 -->
+        <button
+          id="mobile-menu-button"
+          class="md:hidden p-2 rounded-md hover:bg-muted transition-colors"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 메뉴 -->
+    {nav.length > 0 && (
+      <div id="mobile-menu" class="hidden md:hidden pb-4" role="menu">
+        <nav class="flex flex-col gap-1" aria-label="모바일 메뉴">
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              class="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted rounded-md transition-colors"
+              role="menuitem"
+            >
+              {item.label}
+            </a>
+          ))}
+          {showCta && (
+            <a
+              href={ctaHref}
+              class="mt-2 px-3 py-2 text-sm font-medium text-center bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+              role="menuitem"
+            >
+              {ctaText}
+            </a>
+          )}
+        </nav>
+      </div>
+    )}
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+
+  btn?.addEventListener("click", () => {
+    const isOpen = menu?.classList.contains("hidden") === false;
+    menu?.classList.toggle("hidden");
+    btn.setAttribute("aria-expanded", String(!isOpen));
+    btn.setAttribute("aria-label", isOpen ? "메뉴 열기" : "메뉴 닫기");
+  });
+</script>

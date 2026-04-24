@@ -1,0 +1,9 @@
+{
+  "name": "@unholy-diver/theme",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./themes/*": "./src/themes/*",
+    "./tokens": "./src/tokens.ts"
+  }
+}

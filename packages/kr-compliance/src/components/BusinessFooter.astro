@@ -1,0 +1,41 @@
+---
+interface Props {
+  businessNumber?: string;
+  onlineBusinessNumber?: string;
+  companyName?: string;
+  representative?: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  privacyPolicyUrl?: string;
+  termsUrl?: string;
+}
+
+const {
+  businessNumber,
+  onlineBusinessNumber,
+  companyName,
+  representative,
+  address,
+  phone,
+  email,
+  privacyPolicyUrl = "/privacy",
+  termsUrl = "/terms",
+} = Astro.props;
+---
+
+<div class="kr-business-footer border-t border-border/40 pt-4 mt-4 text-xs text-muted-foreground space-y-1">
+  {companyName && <span class="font-medium">{companyName}</span>}
+  {representative && <span> | 대표: {representative}</span>}
+  {address && <div>{address}</div>}
+  <div class="flex flex-wrap gap-x-3 gap-y-1">
+    {businessNumber && <span>사업자등록번호: {businessNumber}</span>}
+    {onlineBusinessNumber && <span>통신판매업신고: {onlineBusinessNumber}</span>}
+    {phone && <span>전화: {phone}</span>}
+    {email && <span>이메일: {email}</span>}
+  </div>
+  <div class="flex gap-3 mt-2">
+    <a href={privacyPolicyUrl} class="hover:underline">개인정보처리방침</a>
+    <a href={termsUrl} class="hover:underline">이용약관</a>
+  </div>
+</div>

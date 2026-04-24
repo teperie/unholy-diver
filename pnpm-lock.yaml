@@ -8,6 +8,30 @@ importers:
 
   .: {}
 
+  packages/core:
+    dependencies:
+      react:
+        specifier: ^18.0.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.0.0
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      astro:
+        specifier: ^4.16.0
+        version: 4.16.19(rollup@4.60.2)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
+  packages/kr-compliance:
+    dependencies:
+      astro:
+        specifier: ^4.0.0
+        version: 4.16.19(rollup@4.60.2)(typescript@5.9.3)
+
+  packages/theme: {}
+
   templates/company:
     dependencies:
       '@astrojs/react':
@@ -19,6 +43,15 @@ importers:
       '@radix-ui/react-slot':
         specifier: ^1.1.1
         version: 1.2.4(@types/react@18.3.28)(react@18.3.1)
+      '@unholy-diver/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@unholy-diver/kr-compliance':
+        specifier: workspace:*
+        version: link:../../packages/kr-compliance
+      '@unholy-diver/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
       astro:
         specifier: ^4.16.0
         version: 4.16.19(rollup@4.60.2)(typescript@5.9.3)

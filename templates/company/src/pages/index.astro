@@ -1,59 +1,57 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import { Button } from "@/components/ui/button";
+import BaseLayout from "@unholy-diver/core/layouts/BaseLayout.astro";
+import "../styles/global.css";
+
+const config = await import("../../site.config.json");
+
+const siteConfig = config.default;
+const { site, theme, header, footer, kr } = siteConfig;
 ---
 
-<BaseLayout title="Unholy Diver — Phase 0 Spike" description="스파이크 검증: Astro 4 + React 18 + Tailwind 3 + shadcn/ui">
-  <main class="min-h-screen bg-background flex flex-col items-center justify-center gap-8 p-8">
-    <div class="text-center space-y-4">
-      <h1 class="text-4xl font-bold text-foreground">
-        🎸 Unholy Diver
+<BaseLayout
+  title={site.name + (site.tagline ? ` — ${site.tagline}` : "")}
+  description={site.description}
+  siteName={site.name}
+  siteUrl={site.url}
+  language={site.language}
+  nav={header?.nav}
+  headerType={header?.type as any}
+  showCta={header?.showCta}
+  ctaText={header?.ctaText}
+  ctaHref={header?.ctaHref}
+  footerType={footer?.type as any}
+  naverSiteVerification={kr?.naverSiteVerification}
+  kakaoSDK={kr?.kakaoSDK}
+>
+  <!-- Hero 섹션 (Phase 1b에서 블록으로 교체) -->
+  <section class="py-24 px-4 text-center bg-gradient-to-b from-background to-muted/30">
+    <div class="container mx-auto max-w-4xl space-y-6">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
+        {siteConfig.content?.hero?.title ?? site.tagline ?? site.name}
       </h1>
-      <p class="text-lg text-muted-foreground">
-        Phase 0 스파이크 — 기술 스택 통합 검증
-      </p>
-    </div>
-
-    <!-- shadcn Button 컴포넌트 (React 아일랜드) -->
-    <div class="flex flex-wrap gap-3 justify-center">
-      <Button client:load variant="default" size="default">
-        기본 버튼
-      </Button>
-      <Button client:load variant="outline" size="default">
-        아웃라인
-      </Button>
-      <Button client:load variant="secondary" size="default">
-        보조 버튼
-      </Button>
-      <Button client:load variant="ghost" size="default">
-        고스트
-      </Button>
-    </div>
-
-    <!-- 크기 variant -->
-    <div class="flex flex-wrap gap-3 justify-center items-center">
-      <Button client:load variant="default" size="sm">작게</Button>
-      <Button client:load variant="default" size="default">기본</Button>
-      <Button client:load variant="default" size="lg">크게</Button>
-    </div>
-
-    <!-- 스택 검증 현황 -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 w-full max-w-2xl">
-      {[
-        { label: "Astro 4.x", status: "✅" },
-        { label: "React 18", status: "✅" },
-        { label: "Tailwind 3", status: "✅" },
-        { label: "shadcn/ui", status: "✅" },
-      ].map((item) => (
-        <div class="flex flex-col items-center gap-2 p-4 rounded-lg border border-border bg-background">
-          <span class="text-2xl">{item.status}</span>
-          <span class="text-sm font-medium text-foreground">{item.label}</span>
+      {siteConfig.content?.hero?.subtitle && (
+        <p class="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
+          {siteConfig.content.hero.subtitle}
+        </p>
+      )}
+      {siteConfig.content?.hero?.ctaText && (
+        <div class="flex flex-wrap gap-3 justify-center pt-4">
+          <a
+            href={siteConfig.content.hero.ctaHref ?? "#contact"}
+            class="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+          >
+            {siteConfig.content.hero.ctaText}
+          </a>
         </div>
-      ))}
+      )}
     </div>
+  </section>
 
-    <p class="text-sm text-muted-foreground">
-      이 페이지가 보이면 Phase 0 스파이크 성공 ✓
-    </p>
-  </main>
+  <!-- 사업자 정보 (kr-compliance) -->
+  {kr?.businessNumber && (
+    <div class="container mx-auto px-4 py-2 text-xs text-muted-foreground text-center">
+      사업자등록번호: {kr.businessNumber}
+      {kr.onlineBusinessNumber && ` | 통신판매업신고: ${kr.onlineBusinessNumber}`}
+    </div>
+  )}
 </BaseLayout>

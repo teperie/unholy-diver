@@ -1,0 +1,50 @@
+---
+interface Props {
+  privacyPolicyUrl?: string;
+}
+const { privacyPolicyUrl = "/privacy" } = Astro.props;
+---
+
+<div
+  id="cookie-banner"
+  class="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg"
+  style="display: none;"
+>
+  <p class="text-sm text-muted-foreground">
+    이 웹사이트는 서비스 개선을 위해 쿠키를 사용합니다.
+    <a href={privacyPolicyUrl} class="underline hover:text-foreground">개인정보처리방침</a>을 확인하세요.
+  </p>
+  <div class="flex gap-2 shrink-0">
+    <button
+      id="cookie-decline"
+      class="text-sm px-3 py-1.5 border border-border rounded-md hover:bg-muted transition-colors"
+    >
+      거부
+    </button>
+    <button
+      id="cookie-accept"
+      class="text-sm px-3 py-1.5 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+    >
+      동의
+    </button>
+  </div>
+</div>
+
+<script>
+  const banner = document.getElementById("cookie-banner");
+  const accepted = localStorage.getItem("cookie-consent");
+
+  if (!accepted && banner) {
+    banner.style.display = "flex";
+  }
+
+  document.getElementById("cookie-accept")?.addEventListener("click", () => {
+    localStorage.setItem("cookie-consent", "accepted");
+    banner?.remove();
+  });
+
+  document.getElementById("cookie-decline")?.addEventListener("click", () => {
+    localStorage.setItem("cookie-consent", "declined");
+    banner?.remove();
+  });
+</script>

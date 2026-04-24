@@ -1,0 +1,21 @@
+{
+  "name": "@unholy-diver/core",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./components/*": "./src/components/*",
+    "./layouts/*": "./src/layouts/*",
+    "./blocks/*": "./src/blocks/*",
+    "./contracts": "./src/contracts/index.ts",
+    "./config": "./src/config/index.ts"
+  },
+  "peerDependencies": {
+    "astro": "^4.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "astro": "^4.16.0",
+    "typescript": "^5.7.2"
+  }
+}

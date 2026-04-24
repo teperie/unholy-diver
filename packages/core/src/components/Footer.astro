@@ -1,0 +1,102 @@
+---
+interface SocialLinks {
+  instagram?: string;
+  kakao?: string;
+  youtube?: string;
+  facebook?: string;
+  twitter?: string;
+}
+
+interface Props {
+  siteName: string;
+  type?: "minimal" | "simple" | "detailed";
+  copyright?: string;
+  companyInfo?: string;
+  socialLinks?: SocialLinks;
+  businessNumber?: string;
+  address?: string;
+}
+
+const {
+  siteName,
+  type = "simple",
+  copyright = `© ${new Date().getFullYear()} ${siteName}`,
+  companyInfo,
+  socialLinks,
+  businessNumber,
+  address,
+} = Astro.props;
+---
+
+<footer class="bg-muted/40 border-t border-border mt-auto">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    {type === "minimal" && (
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-sm font-bold text-foreground">{siteName}</span>
+        <p class="text-sm text-muted-foreground">{copyright}</p>
+      </div>
+    )}
+
+    {type === "simple" && (
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <p class="text-sm font-bold text-foreground">{siteName}</p>
+          {companyInfo && <p class="text-xs text-muted-foreground mt-1">{companyInfo}</p>}
+        </div>
+        <p class="text-sm text-muted-foreground">{copyright}</p>
+      </div>
+    )}
+
+    {type === "detailed" && (
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <p class="text-sm font-bold text-foreground mb-2">{siteName}</p>
+          {companyInfo && <p class="text-xs text-muted-foreground">{companyInfo}</p>}
+          {address && <p class="text-xs text-muted-foreground mt-1">{address}</p>}
+          {businessNumber && (
+            <p class="text-xs text-muted-foreground mt-1">사업자등록번호: {businessNumber}</p>
+          )}
+        </div>
+
+        <div>
+          <p class="text-sm font-medium text-foreground mb-2">바로가기</p>
+          <div class="flex flex-col gap-1">
+            <a href="/privacy" class="text-xs text-muted-foreground hover:text-primary transition-colors">개인정보처리방침</a>
+            <a href="/terms" class="text-xs text-muted-foreground hover:text-primary transition-colors">이용약관</a>
+          </div>
+        </div>
+
+        {socialLinks && Object.keys(socialLinks).length > 0 && (
+          <div>
+            <p class="text-sm font-medium text-foreground mb-2">SNS</p>
+            <div class="flex gap-3">
+              {socialLinks.instagram && (
+                <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer"
+                  class="text-xs text-muted-foreground hover:text-primary transition-colors">
+                  인스타그램
+                </a>
+              )}
+              {socialLinks.kakao && (
+                <a href={socialLinks.kakao} target="_blank" rel="noopener noreferrer"
+                  class="text-xs text-muted-foreground hover:text-primary transition-colors">
+                  카카오
+                </a>
+              )}
+              {socialLinks.youtube && (
+                <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer"
+                  class="text-xs text-muted-foreground hover:text-primary transition-colors">
+                  유튜브
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    )}
+
+    <div class="mt-6 pt-4 border-t border-border/40">
+      <p class="text-xs text-muted-foreground text-center">{copyright}</p>
+    </div>
+  </div>
+</footer>

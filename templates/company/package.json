@@ -10,6 +10,9 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@unholy-diver/core": "workspace:*",
+    "@unholy-diver/theme": "workspace:*",
+    "@unholy-diver/kr-compliance": "workspace:*",
     "@astrojs/react": "^3.6.0",
     "@astrojs/tailwind": "^5.1.0",
     "astro": "^4.16.0",
